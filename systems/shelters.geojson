@@ -21,10 +21,11 @@
   "sites_building_alone_enough": 132,
   "sites_nearby_enough": 262,
   "need_covered_nearby_pct": 87.4,
-  "sites_verified": 302,
+  "sites_verified": 354,
   "receipt_calls": [
    "29d29ff71207e326",
    "50d71410cd3322b8",
+   "8d436ae289b2260d",
    "98fef52cfe91d9c6"
   ],
   "sites_without_liquefaction_data": 19,
@@ -471,10 +472,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -536,10 +543,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -2031,10 +2044,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -2241,10 +2260,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -2666,10 +2691,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -3016,10 +3047,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -3224,10 +3261,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -3652,10 +3695,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -3861,10 +3910,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -4069,10 +4124,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-01",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -5138,10 +5199,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -5352,10 +5419,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -5704,10 +5777,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -5912,10 +5991,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -5977,10 +6062,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -6829,10 +6920,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -7042,10 +7139,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -7975,10 +8078,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -9261,10 +9370,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -9619,10 +9734,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-02",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -9832,10 +9953,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -10112,10 +10239,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -10178,10 +10311,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -10244,10 +10383,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -10880,10 +11025,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -10945,10 +11096,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11444,10 +11601,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11512,10 +11675,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11580,10 +11749,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11646,10 +11821,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-03",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11713,10 +11894,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11851,10 +12038,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -11991,10 +12184,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -12128,10 +12327,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -12266,10 +12471,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -12404,10 +12615,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -12613,10 +12830,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -13036,10 +13259,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -13316,10 +13545,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -13671,10 +13906,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-04",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -14394,10 +14635,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -14534,10 +14781,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -14673,10 +14926,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -15815,10 +16074,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -16097,10 +16362,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -18251,10 +18522,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -20548,10 +20825,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -20684,10 +20967,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -20893,10 +21182,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -21172,10 +21467,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-05",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -22025,10 +22326,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-06",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",
@@ -23812,10 +24119,16 @@
      "liquefaction": 0.0,
      "wildfire": 0.0
     },
-    "receipt": null,
-    "receipt_group": null,
-    "zone_share_receipt": null,
-    "verified": false,
+    "receipt": "8d436ae289b2260d",
+    "receipt_group": "G-2-06",
+    "zone_share_receipt": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "verified": true,
     "call_ids": [
      "6b9539797ece4388",
      "b208de52e1b9ee72",

@@ -1,0 +1,52 @@
+{
+  "source": "postgis",
+  "assets": [
+    {
+      "key": "grid.hazards",
+      "kind": "grid",
+      "title": "Hazard, population and built-surface grid (100 m)",
+      "media_type": "image/tiff",
+      "bytes": 230734,
+      "sha256": "2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71",
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "meta": {
+        "width": 179,
+        "height": 322,
+        "cell_m": 100,
+        "crs": "EPSG:4326",
+        "extent": {
+          "west": -0.4329879669456034,
+          "south": 39.27793748284196,
+          "east": -0.272189531088209,
+          "north": 39.56719500432845
+        },
+        "nodata": "nan",
+        "bands": [
+          {
+            "layer": "population",
+            "unit": "people per cell",
+            "aggregation": "sum"
+          },
+          {
+            "layer": "built_surface",
+            "unit": "m2 per cell",
+            "aggregation": "sum"
+          },
+          {
+            "layer": "flood_river",
+            "unit": "m",
+            "aggregation": "mean"
+          },
+          {
+            "layer": "flood_river:in_zone",
+            "unit": "share",
+            "aggregation": "zone_share"
+          }
+        ]
+      },
+      "href": "/api/v1/projects/valencia/assets/grid.hazards?v=2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71"
+    }
+  ]
+}

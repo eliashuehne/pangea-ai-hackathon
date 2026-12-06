@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 202,
+  "lines": 215,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 74,
-   "save_shapes": 17,
+   "read_sites": 83,
+   "save_shapes": 21,
    "find_scenes": 8
   },
   "status": {
-   "finished": 171,
+   "finished": 184,
    "error": 6,
    "call_again": 25
   },
@@ -441,6 +441,40 @@
     "SH-H-11-09",
     "SH-H-01-07",
     "SH-H-13-15"
+   ],
+   "append_to": null
+  },
+  "8b3290ba8e003af6": {
+   "save_shapes_call": "5518a05732506a61",
+   "feature_count": 1,
+   "first_ids": [
+    "FP-S1"
+   ],
+   "append_to": null
+  },
+  "35ca80a36c9ade61": {
+   "save_shapes_call": "442e0c551a3a879c",
+   "feature_count": 2,
+   "first_ids": [
+    "FP-S2"
+   ],
+   "append_to": "8b3290ba8e003af6"
+  },
+  "e3d5b18057ecb3f0": {
+   "save_shapes_call": "fd5dce3762eef4f5",
+   "feature_count": 3,
+   "first_ids": [
+    "FP-S3"
+   ],
+   "append_to": "35ca80a36c9ade61"
+  },
+  "9b37dae76d588e01": {
+   "save_shapes_call": "026958ddc7fcf913",
+   "feature_count": 3,
+   "first_ids": [
+    "FP-S1",
+    "FP-S2",
+    "FP-S3"
    ],
    "append_to": null
   }
@@ -1049,8 +1083,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2323672,
-   "sha256": "382fc044a4cf50c39710322685e36eb5f365c23d5a94895768eb089d565100df",
+   "bytes": 2528850,
+   "sha256": "1f02b82b366338ba59cc00f6f1f77777ff8397932dab7e063af45d1c01ae01aa",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1060,7 +1094,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 202
+    "lines": 215
    }
   },
   {
@@ -1240,8 +1274,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 1546,
-   "sha256": "65ff813db6c2eb39e1520b7b077afcaeb8451be3e5471a3d5c3fbb9ed379a350",
+   "bytes": 2614,
+   "sha256": "0a095ce807b5d3cc0e52e8ef30462c3829ddfcafa6bbc32e762cb39261bba439",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1330,9 +1364,24 @@
    }
   },
   {
+   "path": "data/numbers.d/cool_refuges.json",
+   "bytes": 14180,
+   "sha256": "f9687f31da8d9a08a43d22ec87abbbb06bf71e80aa5a3c0eb40e2bb360b644f6",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/energy.json",
-   "bytes": 38191,
-   "sha256": "0616e728d030cba22e72b97eb204c30a678a29d3cd96233ff1516c5ee6b2bb2e",
+   "bytes": 55257,
+   "sha256": "b88ecb5b840134144cbf881f6f7957a8a7b3dd4394203432953911cfaf47319a",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1346,8 +1395,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 10010,
-   "sha256": "b22e96f9a34328855609b4d5c4922f78e932f2e9178ced40c6efff7680d45b41",
+   "bytes": 30740,
+   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1383,6 +1432,21 @@
    }
   },
   {
+   "path": "data/numbers.d/green_access.json",
+   "bytes": 32623,
+   "sha256": "50d7a19b2562ed25d8df4c93d31e981658c4e8b0dbd9b786c5a39963a97abd0f",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/limits.json",
    "bytes": 8600,
    "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
@@ -1409,6 +1473,51 @@
     "script": "backend/twin_api/plan/numbers.py",
     "command": "uv run python -m twin_api.plan.numbers (from backend/)"
    },
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan_capacity.json",
+   "bytes": 26268,
+   "sha256": "e3d795e9f043b654a6a379a6dc62dabc62e5f68281f1775da0d9f903b6aba636",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan_long_moves.json",
+   "bytes": 12331,
+   "sha256": "35b5467b25d907c67590d6776cf1aa41d66bb35467b3f54256dbb197a3e3033b",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan_phases.json",
+   "bytes": 12816,
+   "sha256": "4f17c9a2790fa6c3621a1f855df60bcd4d546ea52c440cdbd088ba776197c0f7",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
    "content": {
     "keys": [
      "area",
@@ -1463,8 +1572,8 @@
   },
   {
    "path": "data/numbers.d/transit.json",
-   "bytes": 34383,
-   "sha256": "1750afadfc90b3ca2855f850a69ab71832f8b1a34c827534809013a38cfb5f95",
+   "bytes": 115229,
+   "sha256": "96a4cc491020612a11c5c9630a06e033ca4bc8d504ca0fe1ca90c34c5f36d29b",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1493,8 +1602,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1816851,
-   "sha256": "b0d3ed1ba804306b946ec28fbd84d735dff7bc010c4a80b685d76c908b31d01b",
+   "bytes": 2052822,
+   "sha256": "5b8390dc80e40efe646dba193920f488ccedbcb9e7d529c2426b277472ad6a10",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -2857,6 +2966,39 @@
    }
   },
   {
+   "path": "plan/capacity.json",
+   "bytes": 477533,
+   "sha256": "8c436adff6d648833e5572ccf58eca80dff7bcca5fe3f09ea1034c56dff1c3b6",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "assumptions",
+     "storey_height_m",
+     "storey_calibration_cells",
+     "home_floor_area_per_resident_m2",
+     "all_uses_floor_area_per_resident_m2",
+     "receiving_cells",
+     "receiving_cells_without_height",
+     "footprint_m2",
+     "storeys_today",
+     "variants",
+     "cap_check",
+     "eligible_cells",
+     "residents_moved",
+     "movers_fit_with_storey_limit",
+     "receiving_cells_over_10_added_storeys_homes",
+     "residents_moved_into_cells_over_10_homes",
+     "cells"
+    ]
+   }
+  },
+  {
    "path": "plan/cells.csv",
    "bytes": 1714195,
    "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719",
@@ -2985,6 +3127,66 @@
    }
   },
   {
+   "path": "plan/green_access.json",
+   "bytes": 39743,
+   "sha256": "df8b66480d2a689c21c9329068adf3aa38470151106dc53ab32608c4c43247d9",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Residents within 300 m of a green space, today and in the housing plan",
+   "description_by_owner": "Residents within 300 m of a green space, today and in the housing plan",
+   "content": {
+    "keys": [
+     "name",
+     "plan_version",
+     "rule",
+     "method",
+     "caveats",
+     "today",
+     "plan",
+     "change",
+     "sensitivity",
+     "plan_green_added_ha",
+     "districts",
+     "data_notes",
+     "inputs",
+     "call_ids"
+    ]
+   }
+  },
+  {
+   "path": "plan/green_access_gaps.geojson",
+   "bytes": 9475,
+   "sha256": "04b124165fad22e6342a71ed69ad032f16a6be95e0052c1f8a684991474f25f4",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 10,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "call_ids",
+     "cells",
+     "distance",
+     "district",
+     "id",
+     "max_distance_m",
+     "mean_distance_to_green_space_plan_m",
+     "min_green_space_ha",
+     "plan",
+     "rank",
+     "residents_beyond_300m_plan",
+     "residents_beyond_300m_today",
+     "residents_plan",
+     "residents_today",
+     "share_beyond_300m_plan_pct"
+    ]
+   }
+  },
+  {
    "path": "plan/green_balance.json",
    "bytes": 13822,
    "sha256": "b9ffe1174426741845faa533d233f6889805e4cb86b9d0436342f415cfac27b9",
@@ -3037,6 +3239,42 @@
    }
   },
   {
+   "path": "plan/long_moves.json",
+   "bytes": 362385,
+   "sha256": "95059766f4bf78a745647af90506bbd8bbb652b8394fbd603e845571c7cf481b",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "rules",
+     "zone_mask",
+     "long_move_threshold_m",
+     "cells",
+     "residents",
+     "residents_could_stay_v1_cut",
+     "cells_with_a_kept_part",
+     "kept_subcells",
+     "v1_receiving_cells_citywide",
+     "cells_with_allowed_land_citywide",
+     "residents_with_nearer_v1_receiving_cell",
+     "residents_with_nearer_allowed_land",
+     "nearer_allowed_land",
+     "nearer_safe_land",
+     "residents_by_nearest_safe_land_m",
+     "residents_by_nearest_v0e_receiving_m",
+     "residents_by_nearest_v1_receiving_m",
+     "residents_by_nearest_allowed_land_m",
+     "groups",
+     "rows"
+    ]
+   }
+  },
+  {
    "path": "plan/moves.json",
    "bytes": 38696,
    "sha256": "0beaef1fb4e5ee212406a82baa5b5eec590fd9d731b67501b62df8ecc2c903f9",
@@ -3054,6 +3292,58 @@
      "from_block",
      "to_block",
      "residents"
+    ]
+   }
+  },
+  {
+   "path": "plan/phases.geojson",
+   "bytes": 175750,
+   "sha256": "5838dbfe4abceb07cd62643529603ee6b0171fbe19d8aa75ac159d1d5fa127fe",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 3,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "built_m2",
+     "cells",
+     "cleared_area_m2",
+     "cleared_built_m2",
+     "cleared_cells",
+     "edge_cells",
+     "edge_residents",
+     "move_distance_max_m",
+     "move_distance_mean_m",
+     "phase",
+     "receiving_cells",
+     "residents_moved",
+     "residents_over_10km",
+     "title"
+    ]
+   }
+  },
+  {
+   "path": "plan/phases.json",
+   "bytes": 3087,
+   "sha256": "df25a8a6dac562af7a77b617a61df1b3a54d661dac7bdc89b5bc60964992e831",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "rule",
+     "replay_check",
+     "wet_rp10_or_rp100_outside_river_zone",
+     "flood_park_scope_cells",
+     "phases"
     ]
    }
   },
@@ -3137,8 +3427,8 @@
   },
   {
    "path": "systems/README.md",
-   "bytes": 2539,
-   "sha256": "5037bd70446cf6ea6fec8b4240578332e62fb909ce1a7543c7becdb28c826e37",
+   "bytes": 2706,
+   "sha256": "f9fe53e4012a821c42bd22e3563be7fc93ae699e7e40dd3fc4655e2c0a1d3df7",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -3146,8 +3436,8 @@
   },
   {
    "path": "systems/config.json",
-   "bytes": 14292,
-   "sha256": "e9d978c6d80d8be5fa8204fa24166fbb756c0e30bb40b91c7e6cc27b92a5baaf",
+   "bytes": 18189,
+   "sha256": "b953e7969cc7158026702d5cb3ac54452e7163526268ebe47e46d1db7ca308cc",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3163,6 +3453,79 @@
      "demand",
      "supply",
      "grid"
+    ]
+   }
+  },
+  {
+   "path": "systems/cool_refuges.geojson",
+   "bytes": 235881,
+   "sha256": "671fafdce945983e597a2dee01c91cc7e09df4f172d2b0ce545cd1dc9869bb6a",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 298,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "building_floor_area_m2",
+     "building_floors",
+     "building_floors_source",
+     "building_footprint_m2",
+     "building_id",
+     "call_ids",
+     "heat_cells_nearest",
+     "heat_residents_nearest",
+     "heat_spots",
+     "id",
+     "kind",
+     "receipt",
+     "role",
+     "shelter_id",
+     "system",
+     "text",
+     "verified",
+     "walk_max_m",
+     "walk_to_heat_cell_m"
+    ]
+   }
+  },
+  {
+   "path": "systems/cool_refuges.md",
+   "bytes": 5551,
+   "sha256": "2e321a4b7d3afb2c17b96b9a494d86ba43fcb47da0e32a1d57fbf8e3adb2a702",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Notes on a city systems layer."
+  },
+  {
+   "path": "systems/cool_refuges_meta.json",
+   "bytes": 18401,
+   "sha256": "a854e04fb2e41fdd2fcc69e5e4c5b16eb3358344a0ce9086bb4a0f1c49849b98",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Metadata of a city systems layer: sources, method and totals.",
+   "content": {
+    "keys": [
+     "system",
+     "kind",
+     "command",
+     "data_version",
+     "plan",
+     "inputs",
+     "call_ids",
+     "settings",
+     "model",
+     "graph",
+     "summary",
+     "sensitivity_residents_within_m",
+     "sensitivity_proposals",
+     "heat_spots",
+     "largest_gaps"
     ]
    }
   },
@@ -3221,6 +3584,43 @@
    }
   },
   {
+   "path": "systems/crossings_events.json",
+   "bytes": 62260,
+   "sha256": "5b95767d9db794579bef4f54df29153863318b3223e13619f5a489df943d4411",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "valencia_transit_crossings_by_flood_event",
+   "description_by_owner": "valencia_transit_crossings_by_flood_event",
+   "provenance": {
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ]
+   },
+   "content": {
+    "keys": [
+     "type",
+     "name",
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "method",
+     "thresholds",
+     "events",
+     "halves",
+     "hardening",
+     "call_ids",
+     "features"
+    ]
+   }
+  },
+  {
    "path": "systems/demand_points.geojson",
    "bytes": 499589,
    "sha256": "43bf8066132f4116b4d0c94ada6d4052e46887d976200fc22fb9c28e3161b5e1",
@@ -3253,14 +3653,14 @@
   },
   {
    "path": "systems/energy.geojson",
-   "bytes": 590535,
-   "sha256": "02d1b70c8ede0acf544f635233461aa8d1764507ed8cec1d123ac563859a4e58",
+   "bytes": 924921,
+   "sha256": "c7e687f61aa1595ed7338b037f9edf3a404a7c7c7c34efd5a6d97996d83cdd1f",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
    "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
    "content": {
-    "features": 200,
+    "features": 328,
     "geometry_types": [
      "LineString",
      "MultiPolygon",
@@ -3277,8 +3677,13 @@
      "call_ids",
      "capacity_factor",
      "cells",
+     "cooling_gwh",
+     "cover_pct",
+     "demand_gwh",
      "distance_m",
      "distance_to_plan_homes_m",
+     "district",
+     "evening_peak_mw",
      "footprint_m2",
      "ghi_kwh_per_m2_day",
      "green_share",
@@ -3296,9 +3701,12 @@
      "mwh_per_year",
      "name",
      "nearest_plan_homes_m",
+     "night_storage_mwh",
      "operator",
+     "other_gwh",
      "panel_area_m2",
      "paved_m2",
+     "peak_mw",
      "pvout_city_percentile",
      "pvout_kwh_per_kwp_day",
      "pvout_max",
@@ -3310,27 +3718,22 @@
      "receipt_values",
      "receipt_zone_shares",
      "replaces",
+     "residents",
      "residents_today",
+     "rooftop_covers_cooling",
+     "rooftop_pv_gwh",
+     "self_sufficient",
      "share_of_demand_pct",
      "system",
      "text",
-     "usable_roof_m2",
-     "verified",
-     "voltage",
-     "voltage_kv_max",
-     "weibull_c_ms",
-     "weibull_k",
-     "wind_power_w_m2",
-     "wind_speed_ms",
-     "zone_share_max",
-     "zone_source"
+     "usable_roof_m2"
     ]
    }
   },
   {
    "path": "systems/energy_meta.json",
-   "bytes": 7324,
-   "sha256": "79201aa79316602b1f66a579b861f399f2ea21157e932d59f513a06350b284dd",
+   "bytes": 9670,
+   "sha256": "d99dca6bec00d4d7bd07b03def57ae73921866378672bf9969e088e8619d1c18",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3348,9 +3751,32 @@
      "grid",
      "totals",
      "receipts",
+     "districts",
+     "load_profile",
      "register",
      "limits",
      "sources"
+    ]
+   }
+  },
+  {
+   "path": "systems/receipt_batches.json",
+   "bytes": 286539,
+   "sha256": "c8f06513cce54a9c6a50bb9836c48e3d65a8dd73e362cd7edeae4cefa3b04855",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "generated_by",
+     "command",
+     "boundary_ref",
+     "method",
+     "limits",
+     "summary",
+     "calls_expected",
+     "requests"
     ]
    }
   },
@@ -3605,8 +4031,8 @@
   },
   {
    "path": "systems/shelters.md",
-   "bytes": 5595,
-   "sha256": "2858337a6723b02c707ebda2f25145c9e4bb33e653c30b7fbaae79beff526484",
+   "bytes": 5596,
+   "sha256": "d772e2074321389e30cfe463b3f74ce8edcd57a541a712bdc90973c26856b047",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -3681,14 +4107,14 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2141858,
-   "sha256": "46be890282ee556746fc6d4c2a09570d82d03a2abb73827562460b90db3e974f",
+   "bytes": 2579873,
+   "sha256": "0afe6e5a34e94b2b6e9fb54df3c523dce1ae3611c425c5cbe9d32a4cb1256f1c",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
    "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
    "content": {
-    "features": 1528,
+    "features": 1954,
     "geometry_types": [
      "LineString",
      "MultiLineString",
@@ -3722,9 +4148,12 @@
      "check",
      "classes",
      "component",
+     "cooling_gwh",
+     "cover_pct",
      "crosses_river_zone",
      "crown_m2_added",
      "crown_m2_per_street_m",
+     "demand_gwh",
      "depth_suspect",
      "distance_m",
      "distance_to_heat_m",
@@ -3733,6 +4162,7 @@
      "district_ids",
      "districts_served",
      "elevation_m",
+     "evening_peak_mw",
      "flood_depth_mean_m",
      "floor_area_nearby_m2",
      "floor_area_needed_m2",
@@ -3743,26 +4173,22 @@
      "green_share_today",
      "grid_cell_zone_shares",
      "hazards",
+     "heat_cells_nearest",
+     "heat_residents_nearest",
      "heat_residents_within",
      "heat_spot",
+     "heat_spots",
      "housing_area_m2",
      "id",
      "in_zone",
-     "kind",
-     "kwp",
-     "label",
-     "length_in_city_m",
-     "length_in_cut_cells_m",
-     "length_in_flood_coast_m",
-     "length_in_flood_river_m",
-     "length_in_landslide_m"
+     "kind"
     ]
    }
   },
   {
    "path": "systems/transit.md",
-   "bytes": 19626,
-   "sha256": "1a0c539e86e78896d1ab8bd648232b0ec619ec93df0a28e90b3482d1a6d26d5c",
+   "bytes": 29789,
+   "sha256": "c1364dcf1bce2b7d13d2d23f8f3d7fc4d2b6a7cab4430a2b2abd0bc9d40ef9dd",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -3797,6 +4223,28 @@
      "network"
     ]
    }
+  },
+  {
+   "path": "systems/transit_moves.json",
+   "bytes": 3686,
+   "sha256": "610a6b072e4987cd55d9e6ae4d0f827ac50ec6c3bdf5696ebd2e9a83705b8264",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "radius_m",
+     "method",
+     "city_share_district_method",
+     "groups"
+    ]
+   }
   }
  ],
  "checks": {
@@ -3815,7 +4263,12 @@
   ],
   "raw_files_without_calllog_entry": [],
   "files_without_description": [
-   "data/numbers.d/README.md"
+   "data/numbers.d/README.md",
+   "plan/capacity.json",
+   "plan/green_access_gaps.geojson",
+   "plan/long_moves.json",
+   "plan/phases.geojson",
+   "plan/phases.json"
   ],
   "logged_downloads_missing_in_repo": [],
   "files_not_in_git": []

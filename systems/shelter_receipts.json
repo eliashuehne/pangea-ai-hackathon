@@ -4627,6 +4627,682 @@
     "wildfire": 0
    },
    "zone_free": true
+  },
+  "-0.3342646,39.5442300": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-006",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3381511,39.5408351": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-007",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3591678,39.5239710": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-028",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3756061,39.5223977": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-031",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3592421,39.5192040": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-037",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3771422,39.5169359": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-042",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3871800,39.5162639": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-045",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3720153,39.5125957": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-051",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3890846,39.5120076": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-054",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3840411,39.5108484": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-01",
+   "site_id_at_receipt": "SH-057",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3963199,39.5049666": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-072",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3903123,39.5040788": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-075",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3927371,39.5020537": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-080",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3946615,39.5010124": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-083",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.4272976,39.5006628": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-084",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3768158,39.4971181": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-096",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3849780,39.4968545": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-099",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3820443,39.4927406": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-112",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3810326,39.4873189": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-130",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3971518,39.4856528": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-02",
+   "site_id_at_receipt": "SH-135",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3764410,39.4844704": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-138",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3902151,39.4839830": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-142",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3964398,39.4836460": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-143",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3700670,39.4835949": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-144",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3611965,39.4810267": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-153",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3368446,39.4803323": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-154",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3498540,39.4779783": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-161",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3437659,39.4777467": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-162",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3624223,39.4776634": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-163",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3575967,39.4774483": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-03",
+   "site_id_at_receipt": "SH-164",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3545702,39.4768552": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-165",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3325182,39.4765588": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-167",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3380029,39.4760872": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-169",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3742051,39.4759188": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-171",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3391284,39.4748333": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-173",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3320827,39.4739909": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-175",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3462476,39.4729440": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-178",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3528834,39.4712765": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-184",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3395751,39.4705596": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-188",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3379642,39.4693351": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-04",
+   "site_id_at_receipt": "SH-193",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3404900,39.4669137": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-203",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3564128,39.4666656": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-205",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3533235,39.4663515": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-207",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3422542,39.4617349": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-223",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3479674,39.4611480": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-227",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3925683,39.4527069": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-257",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3926929,39.4455577": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-289",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.4191404,39.4451543": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-291",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.4125941,39.4446543": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-294",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.3932751,39.4440572": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-05",
+   "site_id_at_receipt": "SH-298",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.4241021,39.4421380": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-06",
+   "site_id_at_receipt": "SH-310",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
+  },
+  "-0.4019191,39.4370296": {
+   "call_id": "8d436ae289b2260d",
+   "group": "G-2-06",
+   "site_id_at_receipt": "SH-335",
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true
   }
  },
  "groups": {
@@ -6085,6 +6761,230 @@
    "outside_boundary": false,
    "elevation_min_m": 2,
    "elevation_max_m": 16
+  },
+  "G-2-01": {
+   "call_id": "8d436ae289b2260d",
+   "data_version": "2026-12-02b",
+   "sites": [
+    "SH-006",
+    "SH-007",
+    "SH-028",
+    "SH-031",
+    "SH-037",
+    "SH-042",
+    "SH-045",
+    "SH-051",
+    "SH-054",
+    "SH-057"
+   ],
+   "keys": [
+    "-0.3342646,39.5442300",
+    "-0.3381511,39.5408351",
+    "-0.3591678,39.5239710",
+    "-0.3756061,39.5223977",
+    "-0.3592421,39.5192040",
+    "-0.3771422,39.5169359",
+    "-0.3871800,39.5162639",
+    "-0.3720153,39.5125957",
+    "-0.3890846,39.5120076",
+    "-0.3840411,39.5108484"
+   ],
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true,
+   "points_without_data": {},
+   "outside_boundary": false,
+   "elevation_min_m": 13,
+   "elevation_max_m": 23
+  },
+  "G-2-02": {
+   "call_id": "8d436ae289b2260d",
+   "data_version": "2026-12-02b",
+   "sites": [
+    "SH-072",
+    "SH-075",
+    "SH-080",
+    "SH-083",
+    "SH-084",
+    "SH-096",
+    "SH-099",
+    "SH-112",
+    "SH-130",
+    "SH-135"
+   ],
+   "keys": [
+    "-0.3963199,39.5049666",
+    "-0.3903123,39.5040788",
+    "-0.3927371,39.5020537",
+    "-0.3946615,39.5010124",
+    "-0.4272976,39.5006628",
+    "-0.3768158,39.4971181",
+    "-0.3849780,39.4968545",
+    "-0.3820443,39.4927406",
+    "-0.3810326,39.4873189",
+    "-0.3971518,39.4856528"
+   ],
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true,
+   "points_without_data": {},
+   "outside_boundary": false,
+   "elevation_min_m": 20,
+   "elevation_max_m": 66
+  },
+  "G-2-03": {
+   "call_id": "8d436ae289b2260d",
+   "data_version": "2026-12-02b",
+   "sites": [
+    "SH-138",
+    "SH-142",
+    "SH-143",
+    "SH-144",
+    "SH-153",
+    "SH-154",
+    "SH-161",
+    "SH-162",
+    "SH-163",
+    "SH-164"
+   ],
+   "keys": [
+    "-0.3764410,39.4844704",
+    "-0.3902151,39.4839830",
+    "-0.3964398,39.4836460",
+    "-0.3700670,39.4835949",
+    "-0.3611965,39.4810267",
+    "-0.3368446,39.4803323",
+    "-0.3498540,39.4779783",
+    "-0.3437659,39.4777467",
+    "-0.3624223,39.4776634",
+    "-0.3575967,39.4774483"
+   ],
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true,
+   "points_without_data": {},
+   "outside_boundary": false,
+   "elevation_min_m": 5,
+   "elevation_max_m": 27
+  },
+  "G-2-04": {
+   "call_id": "8d436ae289b2260d",
+   "data_version": "2026-12-02b",
+   "sites": [
+    "SH-165",
+    "SH-167",
+    "SH-169",
+    "SH-171",
+    "SH-173",
+    "SH-175",
+    "SH-178",
+    "SH-184",
+    "SH-188",
+    "SH-193"
+   ],
+   "keys": [
+    "-0.3545702,39.4768552",
+    "-0.3325182,39.4765588",
+    "-0.3380029,39.4760872",
+    "-0.3742051,39.4759188",
+    "-0.3391284,39.4748333",
+    "-0.3320827,39.4739909",
+    "-0.3462476,39.4729440",
+    "-0.3528834,39.4712765",
+    "-0.3395751,39.4705596",
+    "-0.3379642,39.4693351"
+   ],
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true,
+   "points_without_data": {},
+   "outside_boundary": false,
+   "elevation_min_m": 2,
+   "elevation_max_m": 24
+  },
+  "G-2-05": {
+   "call_id": "8d436ae289b2260d",
+   "data_version": "2026-12-02b",
+   "sites": [
+    "SH-203",
+    "SH-205",
+    "SH-207",
+    "SH-223",
+    "SH-227",
+    "SH-257",
+    "SH-289",
+    "SH-291",
+    "SH-294",
+    "SH-298"
+   ],
+   "keys": [
+    "-0.3404900,39.4669137",
+    "-0.3564128,39.4666656",
+    "-0.3533235,39.4663515",
+    "-0.3422542,39.4617349",
+    "-0.3479674,39.4611480",
+    "-0.3925683,39.4527069",
+    "-0.3926929,39.4455577",
+    "-0.4191404,39.4451543",
+    "-0.4125941,39.4446543",
+    "-0.3932751,39.4440572"
+   ],
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true,
+   "points_without_data": {},
+   "outside_boundary": false,
+   "elevation_min_m": 10,
+   "elevation_max_m": 24
+  },
+  "G-2-06": {
+   "call_id": "8d436ae289b2260d",
+   "data_version": "2026-12-02b",
+   "sites": [
+    "SH-310",
+    "SH-335"
+   ],
+   "keys": [
+    "-0.4241021,39.4421380",
+    "-0.4019191,39.4370296"
+   ],
+   "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "zone_free": true,
+   "points_without_data": {},
+   "outside_boundary": false,
+   "elevation_min_m": 19,
+   "elevation_max_m": 26
   }
  },
  "method": "read_sites on MultiPoint groups of shelter points; zone_share is the share of the group's points inside the zone (test call 307a98c6fa465e4b)"
