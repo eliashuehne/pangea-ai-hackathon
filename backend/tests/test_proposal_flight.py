@@ -61,7 +61,7 @@ def test_proposal_flight_response_from_postgis(monkeypatch):
     from twin_api.db import create_database_engine, projects, require_database_url, revisions
     from twin_api.history.commits import Author, commit_state, record_revision
     from twin_api.main import app
-    from twin_api.planner import flight, flight_jobs
+    from twin_api.planner import flight, flight_jobs, runner
     from twin_api.paths import REPO_ROOT
 
     if not (url := os.environ.get("TEST_DATABASE_URL")):
@@ -100,6 +100,15 @@ def test_proposal_flight_response_from_postgis(monkeypatch):
             assert client.get(url, params={"revision": 2, "proposal": "proposals/quick-test"}).status_code == 409
 
             smart_params = {"revision": 1, "proposal": smart.json()["proposal_commit"]}
+            monkeypatch.setattr(runner, "dataset_readiness", lambda *args: {})
+            monkeypatch.setattr(runner, "run_smart_planner",
+                                lambda *args, **kwargs: (["proposals/smart-test"], "Smart plan created"))
+            run = runner.start_planner_run(engine, project, mode="smart")
+            with engine.connect() as connection:
+                queue_id = connection.scalar(text("SELECT queue_job_id FROM project_jobs WHERE id = :id"), {"id": run.id})
+            runner.run(engine, project, run.id, queue_id)
+            assert runner.get_planner_run(engine, project, run.id).status == "completed"
+            assert client.get(url, params={**smart_params, "smart": True}).json()["story_status"] == "queued"
             assert client.post(url, params=smart_params).json()["story_status"] == "queued"
             assert client.post(url, params=smart_params).json()["story_status"] == "queued"
             with engine.connect() as connection:
